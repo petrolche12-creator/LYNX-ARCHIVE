@@ -3,144 +3,388 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1eee5">
+<meta name="theme-color" content="#263a49">
 <meta name="description" content="Публичный каталог сохранившихся материалов вымышленного архива LYNX / LINE.">
-<title>Архив «ЛИНИЯ» — LYNX</title>
+<title>LYNX · Каталог коллекции LINE</title>
 <style>
 :root{
-  --paper:#f1eee5;--surface:#e9e5d9;--ink:#252822;--body:#4f5149;
-  --muted:#77766c;--rule:#c9c4b8;--accent:#8d3e2e;
-  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  color-scheme:light;
+  --bg:#e4e9e9;
+  --paper:#f6f7f5;
+  --paper-alt:#eef1ef;
+  --ink:#1d2b35;
+  --navy:#263a49;
+  --navy-2:#344d5e;
+  --muted:#66747a;
+  --rule:#c7d0d1;
+  --rule-dark:#aab8bb;
+  --signal:#a34b38;
+  --signal-pale:#f0e2dc;
+  --mono:"Courier New",ui-monospace,monospace;
+  --ui:Tahoma,"Lucida Sans Unicode",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui)}
 a{color:inherit}
-a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.top{border-bottom:1px solid var(--rule);padding:15px max(22px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand,.top-note,.eyebrow,.meta,.record-id,.group-type,.count,.footer{font-family:var(--mono)}
-.brand{font-size:11px;font-weight:700;letter-spacing:.13em}
-.top-note{font-size:10px;letter-spacing:.1em;color:var(--muted)}
-main{max-width:1120px;margin:0 auto;padding:42px 22px 66px}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.6fr);gap:34px;align-items:end;border-bottom:1px solid var(--rule);padding:0 0 32px}
-.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-h1{font:500 clamp(54px,8vw,94px)/.93 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:15px 0 17px}
-.lede{max-width:650px;color:var(--body);font:17px/1.65 Georgia,"Times New Roman",serif;margin:0}
-.collection-note{padding:16px 18px;background:var(--surface);border-top:2px solid var(--ink);font:11px/1.85 var(--mono);color:var(--muted)}
-.collection-note strong{display:block;color:var(--ink);font:600 11px/1.4 system-ui,sans-serif;margin-bottom:8px}
-.collection-note div{display:flex;justify-content:space-between;gap:12px}
-.collection-note span:last-child{color:var(--ink)}
-.notice{margin:20px 0 36px;padding:10px 0 10px 14px;border-left:2px solid var(--accent);color:var(--muted);font:12px/1.65 system-ui,sans-serif;max-width:930px}
-.catalog-title{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:0 0 13px}
-h2{font:500 29px/1.1 Georgia,"Times New Roman",serif;margin:0}
-.catalog-total{font:10px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:13px;margin-bottom:30px}
-input{width:min(390px,100%);border:0;border-bottom:1px solid var(--rule);background:transparent;padding:10px 2px;color:var(--ink);font:13px var(--mono);outline:none}
-input::placeholder{color:#8b897f}
-input:focus{border-color:var(--accent)}
-.count{font-size:10px;color:var(--muted)}
-.group{margin:36px 0 0}
-.group-head{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:0 0 10px;margin-bottom:0}
-.group-no{font:11px var(--mono);color:var(--accent)}
-h3{font:600 19px/1.25 Georgia,"Times New Roman",serif;margin:0}
-.group-type{font-size:10px;color:var(--muted);letter-spacing:.07em}
-.record{display:grid;grid-template-columns:128px minmax(0,1fr) 150px;gap:18px;align-items:start;padding:15px 0 16px;border-bottom:1px solid var(--rule)}
-.record:nth-child(even){background:rgba(255,255,255,.2)}
-.record-id{font-size:10px;line-height:1.55;color:var(--accent);padding-top:2px;overflow-wrap:anywhere}
-.record h4{font:600 16px/1.3 Georgia,"Times New Roman",serif;margin:0 0 4px}
-.record p{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:0;max-width:660px}
-.record a{justify-self:end;font:11px/1.5 var(--mono);text-decoration:none;border-bottom:1px solid var(--accent);padding:2px 0 4px}
-.record a:hover{color:var(--accent)}
-.empty{display:none;color:var(--muted);font:13px system-ui,sans-serif;padding:24px 0}
-.footer{border-top:1px solid var(--rule);margin-top:58px;padding-top:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;line-height:1.8}
-@media(max-width:700px){
-  main{padding-top:28px}
-  .top{align-items:flex-start;flex-direction:column}
-  .hero{grid-template-columns:1fr;gap:21px;padding-bottom:26px}
-  .collection-note{max-width:370px}
-  .catalog-title{align-items:flex-start;flex-direction:column;gap:6px}
-  .group-head{grid-template-columns:30px 1fr}
-  .group-type{grid-column:2}
-  .record{grid-template-columns:78px minmax(0,1fr);gap:9px 13px;padding:14px 0}
-  .record a{grid-column:2;justify-self:start;margin-top:3px}
-  .footer{flex-direction:column}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+button,input{font:inherit}
+.masthead{background:var(--navy);color:#f3f5f2;border-bottom:4px solid var(--signal)}
+.mast-inner{max-width:1320px;margin:auto;padding:17px 26px 15px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.identity{display:flex;align-items:center;gap:13px;min-width:0}
+.monogram{width:37px;height:37px;display:grid;place-items:center;border:1px solid #81919a;color:#fff;font:700 13px var(--mono);letter-spacing:-.08em}
+.brand-name{font:700 13px/1.1 var(--ui);letter-spacing:.16em}
+.brand-sub{margin-top:5px;color:#b5c2c5;font:10px/1 var(--mono);letter-spacing:.12em}
+.mast-meta{text-align:right;color:#c1cdcf;font:10px/1.8 var(--mono);letter-spacing:.035em}
+.secondary-nav{background:#d4dcdd;border-bottom:1px solid #bcc8ca}
+.secondary-inner{max-width:1320px;margin:auto;padding:0 26px;display:flex;gap:24px;min-height:37px;align-items:center}
+.secondary-nav a{text-decoration:none;color:#40535d;font:10px var(--mono);letter-spacing:.06em;padding:12px 0}
+.secondary-nav a:hover{color:var(--signal)}
+main{max-width:1320px;margin:auto;padding:34px 26px 60px}
+.page-intro{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:35px;align-items:end;padding:0 0 25px;border-bottom:1px solid var(--rule-dark)}
+.kicker{color:var(--signal);font:10px var(--mono);letter-spacing:.12em}
+h1{font:600 clamp(28px,4vw,43px)/1.1 var(--ui);letter-spacing:-.045em;margin:8px 0 10px;color:var(--navy)}
+.intro-text{max-width:700px;color:#52616a;font-size:15px;line-height:1.65;margin:0}
+.collection-facts{border-left:1px solid var(--rule-dark);padding:3px 0 3px 18px;font:10px/1.85 var(--mono);color:var(--muted)}
+.collection-facts div{display:flex;justify-content:space-between;gap:12px}
+.collection-facts b{font-weight:400;color:var(--ink)}
+.disclaimer{margin:16px 0 29px;color:#5f6b70;font-size:11px;line-height:1.6}
+.workspace{display:grid;grid-template-columns:224px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{border-top:3px solid var(--navy);background:#dce3e3;padding:15px 15px 17px}
+.side-block+.side-block{border-top:1px solid #bdc9ca;margin-top:19px;padding-top:16px}
+.side-label{display:block;color:#6b787d;font:10px var(--mono);letter-spacing:.09em;margin-bottom:10px}
+.fact-list{margin:0}
+.fact-list div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted #bdc8c9;font:11px/1.4 var(--ui)}
+.fact-list dt{color:#647178}
+.fact-list dd{margin:0;color:var(--ink);text-align:right}
+.filter-nav{display:grid;gap:2px}
+.filter-nav button{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid #c7d0d1;background:transparent;padding:9px 5px;text-align:left;color:#465861;font:12px var(--ui);cursor:pointer}
+.filter-nav button span:last-child{font:10px var(--mono);color:#78868b}
+.filter-nav button:hover,.filter-nav button[aria-pressed="true"]{color:var(--signal);background:#e8eded}
+.filter-nav button[aria-pressed="true"]{box-shadow:inset 2px 0 0 var(--signal);padding-left:10px}
+.side-note{margin:0;color:#58666c;font-size:11px;line-height:1.65}
+.catalogue{min-width:0}
+.catalogue-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}
+.catalogue-top h2{margin:0;color:var(--navy);font:600 19px var(--ui)}
+.catalogue-total{color:#718087;font:10px var(--mono);white-space:nowrap}
+.search-wrap{display:flex;align-items:center;gap:14px;padding:10px 0 12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:26px}
+.search-label{color:#64737a;font:10px var(--mono);white-space:nowrap}
+#search{width:100%;min-width:0;border:0;border-bottom:1px solid #9eafb2;border-radius:0;background:transparent;padding:5px 2px;color:var(--ink);font:13px var(--ui)}
+#search::placeholder{color:#8a9698}
+#search:focus{border-bottom-color:var(--signal);outline:none}
+#result-count{color:#6d7a80;font:10px var(--mono);white-space:nowrap}
+.record-group{margin:0 0 30px;scroll-margin-top:16px}
+.group-heading{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:0 0 9px;border-bottom:2px solid var(--navy)}
+.group-heading h3{margin:0;color:var(--navy);font:600 16px var(--ui)}
+.group-heading span{color:#718087;text-align:right;font:9px var(--mono);letter-spacing:.05em}
+.table-head,.record{display:grid;grid-template-columns:142px minmax(0,1fr) 52px 80px;gap:12px;align-items:center}
+.table-head{min-height:31px;background:#dce3e3;padding:0 10px;color:#627078;font:9px var(--mono);letter-spacing:.07em}
+.record{min-height:74px;padding:12px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.record:nth-of-type(odd){background:#f0f3f1}
+.record:hover{background:#e8eeed}
+.record-id{color:var(--signal);font:10px/1.45 var(--mono);overflow-wrap:anywhere}
+.record-copy h4{margin:0 0 3px;color:#263a49;font:600 13px/1.35 var(--ui)}
+.record-copy p{margin:0;color:#65737a;font:11px/1.45 var(--ui)}
+.file-type{color:#75838a;font:10px var(--mono);text-align:center}
+.open-link{justify-self:end;min-height:34px;display:flex;align-items:center;gap:7px;text-decoration:none;color:#405a68;border-bottom:1px solid #9cabb0;font:10px var(--mono);white-space:nowrap}
+.open-link:hover{color:var(--signal);border-color:var(--signal)}
+.open-link span{color:var(--signal)}
+.empty-state{display:none;padding:26px 10px;border-bottom:1px solid var(--rule);color:#6c797e;font-size:12px}
+[hidden]{display:none!important}
+.footer{background:var(--navy);color:#bdc9cc}
+.footer-inner{max-width:1320px;margin:auto;padding:18px 26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font:9px/1.7 var(--mono);letter-spacing:.035em}
+@media(max-width:850px){
+  .page-intro{grid-template-columns:1fr;gap:17px}
+  .collection-facts{max-width:400px;border-left:0;border-top:1px solid var(--rule);padding:11px 0 0}
+  .workspace{grid-template-columns:190px minmax(0,1fr);gap:18px}
+  .table-head,.record{grid-template-columns:112px minmax(0,1fr) 42px 72px;gap:8px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:650px){
+  .mast-inner{padding:14px 16px;align-items:flex-start}
+  .mast-meta{font-size:9px}
+  .secondary-inner{padding:0 16px;gap:18px;overflow-x:auto}
+  main{padding:25px 16px 42px}
+  .page-intro{padding-bottom:19px}
+  .workspace{grid-template-columns:1fr;gap:23px}
+  .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .side-block+.side-block{border-top:0;margin-top:0;padding-top:0}
+  .side-note-block{grid-column:1/-1;border-top:1px solid #bdc9ca!important;padding-top:13px!important}
+  .catalogue-top{align-items:flex-start;flex-direction:column;gap:5px}
+  .search-wrap{gap:9px}
+  .search-label{display:none}
+  .table-head{display:none}
+  .record{grid-template-columns:1fr auto;gap:5px 12px;padding:12px 10px}
+  .record-id{grid-column:1}
+  .file-type{grid-column:2;grid-row:1;text-align:right}
+  .record-copy{grid-column:1/-1}
+  .open-link{grid-column:1/-1;justify-self:start;margin-top:4px;min-height:36px}
+  .footer-inner{padding:16px}
+}
+@media(max-width:380px){
+  .mast-meta{max-width:110px}
+  .sidebar{grid-template-columns:1fr}
+  .side-block+.side-block{border-top:1px solid #bdc9ca;margin-top:7px;padding-top:12px}
+  .side-note-block{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">LYNX / ARCHIVE SERVICES</div>
-  <div class="top-note">ПУБЛИЧНЫЙ КАТАЛОГ · КОЛЛЕКЦИЯ «ЛИНИЯ» · 2019—2022</div>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="identity">
+      <div class="monogram" aria-hidden="true">L/</div>
+      <div><div class="brand-name">LYNX ARCHIVE</div><div class="brand-sub">DOCUMENT CONTROL / LINE COLLECTION</div></div>
+    </div>
+    <div class="mast-meta">PUBLIC MIRROR<br>CATALOGUE REVISION 03</div>
+  </div>
 </header>
-<main>
-  <section class="hero">
+<nav class="secondary-nav" aria-label="Навигация">
+  <div class="secondary-inner">
+    <a href="#top">КАТАЛОГ</a>
+    <a href="#catalogues">УЧЁТ</a>
+    <a href="#documents">ДОКУМЕНТЫ</a>
+    <a href="#audio">АУДИО</a>
+    <a href="#digital">ЦИФРОВЫЕ СЛЕДЫ</a>
+  </div>
+</nav>
+<main id="top">
+  <section class="page-intro">
     <div>
-      <div class="eyebrow">Доступ к коллекции / открытые материалы</div>
-      <h1>Архив<br>«ЛИНИЯ»</h1>
-      <p class="lede">Каталог сохранившихся материалов рабочей группы LYNX. Записи поступали в разное время и из разных копий. Названия, даты и статусы приведены так, как они сохранились в учётных материалах.</p>
+      <div class="kicker">LYNX / LINE · ПУБЛИЧНЫЙ ДОСТУП</div>
+      <h1>Каталог материалов</h1>
+      <p class="intro-text">Указатель сохранившихся материалов рабочей группы LYNX. Записи поступали в разное время и из разных копий. Названия и примечания приведены по доступным учётным материалам.</p>
     </div>
-    <aside class="collection-note" aria-label="Сведения о коллекции">
-      <strong>Карточка коллекции</strong>
-      <div><span>Коллекция</span><span>LINE</span></div>
-      <div><span>Доступ</span><span>Публичный</span></div>
-      <div><span>Версия каталога</span><span>03</span></div>
-      <div><span>Последняя индексация</span><span>04.02.2022</span></div>
-      <div><span>Состояние</span><span>Частичный</span></div>
+    <div class="collection-facts" aria-label="Сведения о коллекции">
+      <div><span>Коллекция</span><b>LINE</b></div>
+      <div><span>Период</span><b>2019—2022</b></div>
+      <div><span>Доступ</span><b>Публичный</b></div>
+      <div><span>Состояние</span><b>Частичный комплект</b></div>
+      <div><span>Индексация</span><b>04.02.2022</b></div>
+    </div>
+  </section>
+  <p class="disclaimer">Это вымышленная архивная среда интерактивной истории ARG. Все люди, учётные записи, организации, документы и события придуманы. Сайт не собирает данные посетителей.</p>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Параметры каталога">
+      <section class="side-block">
+        <span class="side-label">КОЛЛЕКЦИЯ</span>
+        <dl class="fact-list">
+          <div><dt>Фонд</dt><dd>LYNX</dd></div>
+          <div><dt>Раздел</dt><dd>LINE</dd></div>
+          <div><dt>Записей</dt><dd>18</dd></div>
+          <div><dt>Версия</dt><dd>03</dd></div>
+        </dl>
+      </section>
+      <section class="side-block">
+        <span class="side-label">РАЗДЕЛЫ</span>
+        <nav class="filter-nav" aria-label="Фильтр по разделам">
+          <button type="button" data-filter="all" aria-pressed="true"><span>Все материалы</span><span>18</span></button>
+          <button type="button" data-filter="catalogues" aria-pressed="false"><span>Каталоги и учёт</span><span>04</span></button><button type="button" data-filter="documents" aria-pressed="false"><span>Документы</span><span>06</span></button><button type="button" data-filter="audio" aria-pressed="false"><span>Аудиоколлекция</span><span>03</span></button><button type="button" data-filter="digital" aria-pressed="false"><span>Цифровые следы</span><span>05</span></button>
+        </nav>
+      </section>
+      <section class="side-block side-note-block">
+        <span class="side-label">ПРИМЕЧАНИЕ К УЧЁТУ</span>
+        <p class="side-note">Дата создания, дата получения, дата копирования и дата экспорта могут обозначать разные события. Значение поля следует сверять с примечанием к конкретной записи.</p>
+      </section>
     </aside>
-  </section>
 
-  <p class="notice">Это вымышленная архивная среда интерактивной истории ARG. Все люди, учётные записи, организации, документы и события придуманы. Сайт не собирает данные посетителей и не ведёт на реальные частные профили или закрытые системы.</p>
+    <section class="catalogue" aria-labelledby="all-records">
+      <div class="catalogue-top">
+        <h2 id="all-records">Список записей</h2>
+        <span class="catalogue-total">ОБЪЕКТОВ В УКАЗАТЕЛЕ: 18</span>
+      </div>
+      <div class="search-wrap">
+        <label class="search-label" for="search">ПОИСК</label>
+        <input id="search" type="search" placeholder="Название, шифр или описание" autocomplete="off">
+        <span id="result-count" aria-live="polite">18 / 18</span>
+      </div>
+      
+<section class="record-group" id="catalogues" data-group="catalogues">
+  <header class="group-heading"><h3>Каталоги и учёт</h3><span>04 · ТАБЛИЦЫ / CSV</span></header>
+  <div class="table-head" aria-hidden="true"><span>ШИФР</span><span>НАЗВАНИЕ И ОПИСАНИЕ</span><span>ФАЙЛ</span><span></span></div>
+  <article class="record" data-category="catalogues" data-search="catalogue / a каталог a снимок раннего регистра. содержит исходные подписи полей. records/catalog_a.csv csv">
+      <div class="record-id">CATALOGUE / A</div>
+      <div class="record-copy"><h4>Каталог A</h4><p>Снимок раннего регистра. Содержит исходные подписи полей.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_A.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Каталог A">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="catalogues" data-search="catalogue / b каталог b нормализованная публичная выгрузка. records/catalog_b.csv csv">
+      <div class="record-id">CATALOGUE / B</div>
+      <div class="record-copy"><h4>Каталог B</h4><p>Нормализованная публичная выгрузка.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_B.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Каталог B">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="catalogues" data-search="catalogue / c каталог c независимая копия регистра с собственными примечаниями. records/catalog_c.csv csv">
+      <div class="record-id">CATALOGUE / C</div>
+      <div class="record-copy"><h4>Каталог C</h4><p>Независимая копия регистра с собственными примечаниями.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_C.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Каталог C">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="catalogues" data-search="revision / excerpt журнал ревизий фрагмент таблицы состояний и выгрузок. records/revision_register_excerpt.csv csv">
+      <div class="record-id">REVISION / EXCERPT</div>
+      <div class="record-copy"><h4>Журнал ревизий</h4><p>Фрагмент таблицы состояний и выгрузок.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/revision_register_excerpt.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Журнал ревизий">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+</section>
 
-  <section aria-labelledby="catalog-title">
-    <div class="catalog-title">
-      <h2 id="catalog-title">Каталог материалов</h2>
-      <span class="catalog-total">18 ЗАПИСЕЙ · ПУБЛИЧНАЯ КОЛЛЕКЦИЯ</span>
-    </div>
-    <div class="tools">
-      <input id="filter" type="search" placeholder="Поиск по названию, ID или описанию…" aria-label="Поиск по каталогу">
-      <span class="count" id="count" aria-live="polite">18 / 18 записей</span>
-    </div>
+<section class="record-group" id="documents" data-group="documents">
+  <header class="group-heading"><h3>Документы</h3><span>06 · ЗАПИСКИ / ОТЧЁТЫ</span></header>
+  <div class="table-head" aria-hidden="true"><span>ШИФР</span><span>НАЗВАНИЕ И ОПИСАНИЕ</span><span>ФАЙЛ</span><span></span></div>
+  <article class="record" data-category="documents" data-search="accession / 12 примечание о поступлении №12 регистрационная запись о полученном комплекте. accession/accession_note_12.md md">
+      <div class="record-id">ACCESSION / 12</div>
+      <div class="record-copy"><h4>Примечание о поступлении №12</h4><p>Регистрационная запись о полученном комплекте.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/accession/accession_note_12.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Примечание о поступлении №12">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="documents" data-search="report / lr-final-03 публичный фрагмент отчёта первые страницы доступной версии документа. reports/public_report_excerpt.md md">
+      <div class="record-id">REPORT / LR-FINAL-03</div>
+      <div class="record-copy"><h4>Публичный фрагмент отчёта</h4><p>Первые страницы доступной версии документа.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/public_report_excerpt.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Публичный фрагмент отчёта">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="documents" data-search="appendix / c-fragment фрагмент приложения c частичная транскрипция листа из независимой копии. appendix/appendix_c_fragment.md md">
+      <div class="record-id">APPENDIX / C-FRAGMENT</div>
+      <div class="record-copy"><h4>Фрагмент приложения C</h4><p>Частичная транскрипция листа из независимой копии.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/appendix/appendix_c_fragment.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Фрагмент приложения C">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="documents" data-search="appendix / order порядок вложений отдельный лист, сохранённый вместе с фрагментом. appendix/appendix_attachment_order.txt txt">
+      <div class="record-id">APPENDIX / ORDER</div>
+      <div class="record-copy"><h4>Порядок вложений</h4><p>Отдельный лист, сохранённый вместе с фрагментом.</p></div>
+      <div class="file-type">TXT</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/appendix/appendix_attachment_order.txt" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Порядок вложений">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="documents" data-search="attachment / list перечень приложений список вложений, упоминаемых в документах. reports/attachment_manifest_public.csv csv">
+      <div class="record-id">ATTACHMENT / LIST</div>
+      <div class="record-copy"><h4>Перечень приложений</h4><p>Список вложений, упоминаемых в документах.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/attachment_manifest_public.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Перечень приложений">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="documents" data-search="report / lr-review-03 фрагмент версии на проверке выдержка из сохранённой рабочей копии. reports/review_copy_excerpt.md md">
+      <div class="record-id">REPORT / LR-REVIEW-03</div>
+      <div class="record-copy"><h4>Фрагмент версии на проверке</h4><p>Выдержка из сохранённой рабочей копии.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/review_copy_excerpt.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Фрагмент версии на проверке">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+</section>
 
-    <section class="group" data-group>
-      <div class="group-head"><span class="group-no">01</span><h3>Каталоги и учёт</h3><span class="group-type">ТАБЛИЦЫ / CSV</span></div>
-      <article class="record" data-search="catalogue A первичная копия SRC record dates"><div class="record-id">CATALOGUE / A</div><div><h4>Каталог A</h4><p>Снимок раннего регистра. Содержит исходные подписи полей.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_A.csv">Открыть файл ↗</a></article>
-      <article class="record" data-search="catalogue B normalized export revised table"><div class="record-id">CATALOGUE / B</div><div><h4>Каталог B</h4><p>Нормализованная публичная выгрузка.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_B.csv">Открыть файл ↗</a></article>
-      <article class="record" data-search="catalogue C independent backup copy"><div class="record-id">CATALOGUE / C</div><div><h4>Каталог C</h4><p>Независимая копия регистра с собственными примечаниями.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/catalog_C.csv">Открыть файл ↗</a></article>
-      <article class="record" data-search="revision register history status rev 14"><div class="record-id">REVISION / EXCERPT</div><div><h4>Журнал ревизий</h4><p>Фрагмент таблицы состояний и выгрузок.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/records/revision_register_excerpt.csv">Открыть файл ↗</a></article>
+<section class="record-group" id="audio" data-group="audio">
+  <header class="group-heading"><h3>Аудиоколлекция</h3><span>03 · РАСШИФРОВКИ / ЛОГИ</span></header>
+  <div class="table-head" aria-hidden="true"><span>ШИФР</span><span>НАЗВАНИЕ И ОПИСАНИЕ</span><span>ФАЙЛ</span><span></span></div>
+  <article class="record" data-category="audio" data-search="audio / aud-01 room note 01 частичная рабочая расшифровка. audio/transcript_aud01.md md">
+      <div class="record-id">AUDIO / AUD-01</div>
+      <div class="record-copy"><h4>Room note 01</h4><p>Частичная рабочая расшифровка.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transcript_AUD01.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Room note 01">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="audio" data-search="audio / aud-02 transfer check черновая расшифровка проверки копии. audio/transcript_aud02.md md">
+      <div class="record-id">AUDIO / AUD-02</div>
+      <div class="record-copy"><h4>Transfer check</h4><p>Черновая расшифровка проверки копии.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transcript_AUD02.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Transfer check">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="audio" data-search="audio / transfer log журнал передачи аудио фрагмент истории копирования и обработки. audio/transfer_log_excerpt.csv csv">
+      <div class="record-id">AUDIO / TRANSFER LOG</div>
+      <div class="record-copy"><h4>Журнал передачи аудио</h4><p>Фрагмент истории копирования и обработки.</p></div>
+      <div class="file-type">CSV</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transfer_log_excerpt.csv" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Журнал передачи аудио">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+</section>
+
+<section class="record-group" id="digital" data-group="digital">
+  <header class="group-heading"><h3>Цифровые следы</h3><span>05 · ВЫГРУЗКИ ПЛАТФОРМ</span></header>
+  <div class="table-head" aria-hidden="true"><span>ШИФР</span><span>НАЗВАНИЕ И ОПИСАНИЕ</span><span>ФАЙЛ</span><span></span></div>
+  <article class="record" data-category="digital" data-search="linkspace / export 03 архив профилей частичная выгрузка публичных записей семи аккаунтов. profiles/linkspace_export_03.md md">
+      <div class="record-id">LINKSPACE / EXPORT 03</div>
+      <div class="record-copy"><h4>Архив профилей</h4><p>Частичная выгрузка публичных записей семи аккаунтов.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/profiles/linkspace_export_03.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Архив профилей">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="digital" data-search="forum / thread 004 что считать копией? фрагмент обсуждения о версиях документа. forum/thread_004.md md">
+      <div class="record-id">FORUM / THREAD 004</div>
+      <div class="record-copy"><h4>Что считать копией?</h4><p>Фрагмент обсуждения о версиях документа.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/forum/thread_004.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Что считать копией?">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="digital" data-search="correspondence / 02 пакет переписки №02 сохранённые сообщения за 2020–2022 годы. correspondence/batch_02.md md">
+      <div class="record-id">CORRESPONDENCE / 02</div>
+      <div class="record-copy"><h4>Пакет переписки №02</h4><p>Сохранённые сообщения за 2020–2022 годы.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/correspondence/batch_02.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Пакет переписки №02">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="digital" data-search="forum / thread 002 даты в регистре обсуждение значений полей и старого экспорта. forum/thread_002.md md">
+      <div class="record-id">FORUM / THREAD 002</div>
+      <div class="record-copy"><h4>Даты в регистре</h4><p>Обсуждение значений полей и старого экспорта.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/forum/thread_002.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Даты в регистре">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+<article class="record" data-category="digital" data-search="correspondence / 01 пакет переписки №01 ранние сообщения за 2019–2020 годы. correspondence/batch_01.md md">
+      <div class="record-id">CORRESPONDENCE / 01</div>
+      <div class="record-copy"><h4>Пакет переписки №01</h4><p>Ранние сообщения за 2019–2020 годы.</p></div>
+      <div class="file-type">MD</div>
+      <a class="open-link" href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/correspondence/batch_01.md" target="_blank" rel="noopener noreferrer" aria-label="Открыть файл: Пакет переписки №01">Открыть <span aria-hidden="true">↗</span></a>
+    </article>
+</section>
+      <p class="empty-state" id="empty">По этому запросу ничего не найдено.</p>
     </section>
-
-    <section class="group" data-group>
-      <div class="group-head"><span class="group-no">02</span><h3>Документы</h3><span class="group-type">ЗАПИСКИ / ОТЧЁТЫ</span></div>
-      <article class="record" data-search="accession note 12 received filed folder labels"><div class="record-id">ACCESSION / 12</div><div><h4>Примечание о поступлении №12</h4><p>Регистрационная запись о полученном комплекте.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/accession/accession_note_12.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="final report public preview LR final 03"><div class="record-id">REPORT / LR-FINAL-03</div><div><h4>Публичный фрагмент отчёта</h4><p>Первые страницы доступной версии документа.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/public_report_excerpt.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="appendix C fragment review code scan SRC-082"><div class="record-id">APPENDIX / C-FRAGMENT</div><div><h4>Фрагмент приложения C</h4><p>Частичная транскрипция листа из независимой копии.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/appendix/appendix_c_fragment.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="appendix attachment order recovered copy C"><div class="record-id">APPENDIX / ORDER</div><div><h4>Порядок вложений</h4><p>Отдельный лист, сохранённый вместе с фрагментом.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/appendix/appendix_attachment_order.txt">Открыть файл ↗</a></article>
-      <article class="record" data-search="attachment manifest appendix missing referenced"><div class="record-id">ATTACHMENT / LIST</div><div><h4>Перечень приложений</h4><p>Список вложений, упоминаемых в документах.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/attachment_manifest_public.csv">Открыть файл ↗</a></article>
-      <article class="record" data-search="review copy report LR REVIEW 03 appendix"><div class="record-id">REPORT / LR-REVIEW-03</div><div><h4>Фрагмент версии на проверке</h4><p>Выдержка из сохранённой рабочей копии.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/reports/review_copy_excerpt.md">Открыть файл ↗</a></article>
-    </section>
-
-    <section class="group" data-group>
-      <div class="group-head"><span class="group-no">03</span><h3>Аудиоколлекция</h3><span class="group-type">РАСШИФРОВКИ</span></div>
-      <article class="record" data-search="AUD 01 room note listening source recording"><div class="record-id">AUDIO / AUD-01</div><div><h4>Room note 01</h4><p>Частичная рабочая расшифровка.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transcript_AUD01.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="AUD 02 transfer check ECHO export normalized"><div class="record-id">AUDIO / AUD-02</div><div><h4>Transfer check</h4><p>Черновая расшифровка проверки копии.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transcript_AUD02.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="audio transfer log excerpt processing listening source"><div class="record-id">AUDIO / TRANSFER LOG</div><div><h4>Журнал передачи аудио</h4><p>Фрагмент истории копирования и обработки.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/audio/transfer_log_excerpt.csv">Открыть файл ↗</a></article>
-    </section>
-
-    <section class="group" data-group>
-      <div class="group-head"><span class="group-no">04</span><h3>Цифровые следы</h3><span class="group-type">ВЫГРУЗКИ ПЛАТФОРМ</span></div>
-      <article class="record" data-search="LINKSPACE profile export 03 posts accounts"><div class="record-id">LINKSPACE / EXPORT 03</div><div><h4>Архив профилей</h4><p>Частичная выгрузка публичных записей семи аккаунтов.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/profiles/linkspace_export_03.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="forum thread 004 what counts as a copy"><div class="record-id">FORUM / THREAD 004</div><div><h4>Что считать копией?</h4><p>Фрагмент обсуждения о версиях документа.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/forum/thread_004.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="email correspondence batch 02 null nexus echo grey vera margin orbit"><div class="record-id">CORRESPONDENCE / 02</div><div><h4>Пакет переписки №02</h4><p>Сохранённые сообщения за 2020–2022 годы.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/correspondence/batch_02.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="forum thread 002 dates in register"><div class="record-id">FORUM / THREAD 002</div><div><h4>Даты в регистре</h4><p>Обсуждение значений полей и старого экспорта.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/forum/thread_002.md">Открыть файл ↗</a></article>
-      <article class="record" data-search="email correspondence batch 01 early records"><div class="record-id">CORRESPONDENCE / 01</div><div><h4>Пакет переписки №01</h4><p>Ранние сообщения за 2019–2020 годы.</p></div><a href="https://github.com/petrolche12-creator/LYNX-RECORDS/blob/main/correspondence/batch_01.md">Открыть файл ↗</a></article>
-    </section>
-    <p class="empty" id="empty">Совпадений нет.</p>
-  </section>
-  <footer class="footer"><span>LYNX ARCHIVE · ПУБЛИЧНЫЙ ДОСТУП</span><span>СТАТИЧЕСКИЙ КАТАЛОГ · БЕЗ СБОРА ДАННЫХ · БЕЗ УЧЁТНОЙ ЗАПИСИ</span></footer>
+  </div>
 </main>
+<footer class="footer">
+  <div class="footer-inner">
+    <span>LYNX ARCHIVE · PUBLIC MIRROR</span>
+    <span>STATIC CATALOGUE · NO ACCOUNT · NO VISITOR TRACKING</span>
+  </div>
+</footer>
 <script>
-(()=>{const input=document.getElementById('filter');const records=[...document.querySelectorAll('.record')];const groups=[...document.querySelectorAll('[data-group]')];const count=document.getElementById('count');const empty=document.getElementById('empty');function search(){const q=input.value.trim().toLocaleLowerCase('ru');let visible=0;records.forEach(record=>{const hay=(record.innerText+' '+(record.dataset.search||'')).toLocaleLowerCase('ru');const show=!q||hay.includes(q);record.hidden=!show;if(show)visible++});groups.forEach(group=>group.hidden=!group.querySelector('.record:not([hidden])'));count.textContent=visible+' / '+records.length+' записей';empty.style.display=visible?'none':'block'}input.addEventListener('input',search);search()})();
+(()=>{
+  const search=document.getElementById('search');
+  const records=[...document.querySelectorAll('.record')];
+  const groups=[...document.querySelectorAll('.record-group')];
+  const buttons=[...document.querySelectorAll('[data-filter]')];
+  const count=document.getElementById('result-count');
+  const empty=document.getElementById('empty');
+  let active='all';
+  const params=new URLSearchParams(location.search);
+  const allowed=['all','catalogues','documents','audio','digital'];
+  if(allowed.includes(params.get('section'))) active=params.get('section');
+  search.value=params.get('q')||'';
+  function run(updateUrl=true){
+    const q=search.value.trim().toLocaleLowerCase('ru');
+    let visible=0;
+    records.forEach(record=>{
+      const categoryMatch=active==='all'||record.dataset.category===active;
+      const textMatch=!q||record.dataset.search.includes(q)||record.innerText.toLocaleLowerCase('ru').includes(q);
+      const show=categoryMatch&&textMatch;
+      record.hidden=!show;
+      if(show) visible++;
+    });
+    groups.forEach(group=>group.hidden=!group.querySelector('.record:not([hidden])'));
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===active)));
+    count.textContent=visible+' / '+records.length;
+    empty.style.display=visible?'none':'block';
+    if(updateUrl){
+      const next=new URLSearchParams();
+      if(active!=='all') next.set('section',active);
+      if(q) next.set('q',q);
+      const query=next.toString();
+      history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);
+    }
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    active=button.dataset.filter;
+    run();
+  }));
+  search.addEventListener('input',()=>run());
+  window.addEventListener('popstate',()=>{
+    const p=new URLSearchParams(location.search);
+    active=allowed.includes(p.get('section'))?p.get('section'):'all';
+    search.value=p.get('q')||'';
+    run(false);
+  });
+  run(false);
+})();
 </script>
 </body>
 </html>
