@@ -1,16 +1,26 @@
 # Site deployment
 
-The public catalogue lives in `index.html` at the repository root.
+The public catalogue is the root `index.html`.
 
-## Publishing
-A GitHub Actions workflow in `.github/workflows/pages.yml` deploys the root directory to GitHub Pages whenever a commit is pushed to `main`, and can also be started manually.
+## One-time setup required in GitHub
 
-After the first successful workflow run, the Pages URL appears in the repository's **Settings → Pages** area and in the workflow deployment environment.
+The connected publishing integration can commit files and run Actions, but cannot enable the repository's Pages setting. Before the first deployment, the repository owner must:
 
-## Current scope
-- Static, responsive catalogue.
+1. Open **LYNX-ARCHIVE → Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Save the setting.
+
+After that, the workflow in `.github/workflows/pages.yml` will deploy on pushes to `main`. A failed first attempt before this setting is enabled is expected; run the workflow again after enabling Pages, or push a new commit.
+
+## Site features
+
+- Responsive static archive catalogue.
 - Search filters catalogue cards locally in the visitor's browser.
 - No authentication, analytics, cookies, external scripts, or visitor data collection.
 - Source records are hosted in the separate public `LYNX-RECORDS` repository.
+
+## Current status
+
+The site code and workflow are committed. **The public Pages URL is not yet confirmed as live.** Once deployment succeeds, GitHub will show the canonical address under **Settings → Pages** and in the workflow deployment environment.
 
 The site is an in-fiction ARG archive. All names, records, organizations and events are fictional.
